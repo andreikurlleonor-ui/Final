@@ -21,6 +21,8 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
         <a href="dashboard.php" class="admin-brand">🌱 GreeNgage</a>
         <nav class="admin-nav" aria-label="Admin navigation">
             <a class="active" href="admin.php"><span>👥</span> User Management</a>
+            <a href="#users-card"><span>⭐</span> Leaderboard Points</a>
+            <a href="#proof-submissions"><span>✓</span> Proof Review</a>
             <a href="dashboard.php"><span>⌂</span> Dashboard</a>
         </nav>
         <a class="sidebar-logout" href="logout.php">Logout</a>
@@ -50,11 +52,11 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
             </article>
         </section>
 
-        <section class="users-card">
+        <section class="users-card" id="users-card">
             <div class="users-toolbar">
                 <div>
                     <h2>All Users</h2>
-                    <p>Manage account roles and access.</p>
+                    <p>Manage access and edit points to update leaderboard rankings.</p>
                 </div>
                 <input id="userSearch" type="search" placeholder="Search users..." aria-label="Search users">
             </div>
@@ -67,13 +69,27 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
                             <th>Name</th>
                             <th>Email</th>
                             <th>Role</th>
+                            <th>Points</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="userTableBody">
-                        <tr><td colspan="5" class="loading-cell">Loading users...</td></tr>
+                        <tr><td colspan="6" class="loading-cell">Loading users...</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <section class="submissions-card" id="proof-submissions">
+            <div class="users-toolbar">
+                <div>
+                    <h2>Proof Submissions</h2>
+                    <p id="submissionSummary">Review uploaded quest evidence.</p>
+                </div>
+                <button class="btn-refresh" type="button" onclick="loadSubmissions()">Refresh</button>
+            </div>
+            <div id="submissionList" class="submission-list" aria-live="polite">
+                <p class="loading-cell">Loading submissions...</p>
             </div>
         </section>
     </main>
@@ -86,6 +102,9 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
         // Fetch and display all users
         async function loadUsers() {
             const res = await fetch("admin_actions.php");
+            if (!res.ok) {
+                throw new Error("Could not load users.");
+            }
             allUsers = await res.json();
 
             document.getElementById("totalUsers").textContent = allUsers.length;
@@ -100,7 +119,7 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
             tbody.innerHTML = "";
 
             if (!users.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="loading-cell">No users found.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="loading-cell">No users found.</td></tr>';
                 return;
             }
 
@@ -115,6 +134,14 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
                     <td><strong class="user-name">${escapeHtml(user.name)}</strong></td>
                     <td>${escapeHtml(user.email)}</td>
                     <td><span class="role-badge ${roleClass}">${escapeHtml(user.role)}</span></td>
+                    <td>
+                        <div class="points-editor">
+                            <input type="number" min="0" max="2147483647" step="1"
+                                id="points-${user.id}" value="${Number(user.points)}"
+                                aria-label="Points for ${escapeHtml(user.name)}">
+                            <button class="btn-save-points" onclick="savePoints(${user.id})">Save</button>
+                        </div>
+                    </td>
                     <td>
                         ${isSelf ? '<span class="current-user">Current account</span>' : `
                             <div class="action-buttons">
@@ -154,7 +181,134 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
             if (data.error) {
                 alert(data.error);
             } else {
-                loadUsers();
+                await loadUsers();
+            }
+        }
+
+        async function savePoints(userId) {
+            const input = document.getElementById(`points-${userId}`);
+            const points = Number(input.value);
+            if (!Number.isInteger(points) || points < 0 || points > 2147483647) {
+                alert("Points must be a whole number between 0 and 2,147,483,647.");
+                return;
+            }
+
+            try {
+                const response = await fetch("admin_actions.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "update_points", user_id: userId, points })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Could not update points.");
+                }
+                await loadUsers();
+            } catch (error) {
+                alert(error.message || "Could not connect to the server.");
+            }
+        }
+
+        async function loadSubmissions() {
+            const list = document.getElementById("submissionList");
+            list.textContent = "Loading submissions...";
+
+            try {
+                const response = await fetch("admin_actions.php?resource=submissions");
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || "Could not load proof submissions.");
+                }
+
+                renderSubmissions(data);
+            } catch (error) {
+                list.textContent = error.message || "Could not load proof submissions.";
+            }
+        }
+
+        function renderSubmissions(submissions) {
+            const list = document.getElementById("submissionList");
+            const pendingCount = submissions.filter(item => item.status === "pending").length;
+            document.getElementById("submissionSummary").textContent =
+                `${pendingCount} pending · ${submissions.length} total`;
+            list.replaceChildren();
+
+            if (!submissions.length) {
+                list.textContent = "No proof submissions yet.";
+                return;
+            }
+
+            submissions.forEach(submission => {
+                const card = document.createElement("article");
+                card.className = "submission-item";
+
+                const image = document.createElement("img");
+                image.className = "submission-image";
+                image.src = `proof_image.php?id=${encodeURIComponent(submission.id)}`;
+                image.alt = `Proof photo for ${submission.quest_label}`;
+                image.loading = "lazy";
+
+                const details = document.createElement("div");
+                details.className = "submission-details";
+
+                const heading = document.createElement("h3");
+                heading.textContent = submission.quest_label;
+
+                const status = document.createElement("span");
+                status.className = `submission-status status-${submission.status}`;
+                status.textContent = submission.status;
+
+                const submittedBy = document.createElement("p");
+                submittedBy.textContent = `Submitted by ${submission.user_name} (${submission.user_email})`;
+
+                const description = document.createElement("p");
+                description.className = "submission-description";
+                description.textContent = submission.description;
+
+                const submittedAt = document.createElement("small");
+                submittedAt.textContent =
+                    `Submitted ${submission.created_at} · Quest reward: ${submission.points} points`;
+
+                details.append(heading, status, submittedBy, description, submittedAt);
+
+                const cardActions = document.createElement("div");
+                cardActions.className = "submission-actions";
+                if (submission.status === "pending") {
+                    const approveButton = document.createElement("button");
+                    approveButton.className = "btn-approve";
+                    approveButton.type = "button";
+                    approveButton.textContent = "Approve";
+                    approveButton.addEventListener("click", () => reviewSubmission(submission.id, "approved"));
+
+                    const rejectButton = document.createElement("button");
+                    rejectButton.className = "btn-reject";
+                    rejectButton.type = "button";
+                    rejectButton.textContent = "Reject";
+                    rejectButton.addEventListener("click", () => reviewSubmission(submission.id, "rejected"));
+                    cardActions.append(approveButton, rejectButton);
+                }
+
+                card.append(image, details, cardActions);
+                list.append(card);
+            });
+        }
+
+        async function reviewSubmission(submissionId, status) {
+            try {
+                const response = await fetch("admin_actions.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "review_submission", submission_id: submissionId, status })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    alert(result.error || "Could not update the submission.");
+                    return;
+                }
+                await loadSubmissions();
+            } catch (error) {
+                console.error("Could not review proof submission:", error);
+                alert("Could not connect to the server. Please try again.");
             }
         }
 
@@ -165,7 +319,10 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
             return div.innerHTML;
         }
 
-        loadUsers();
+        Promise.all([loadUsers(), loadSubmissions()]).catch(error => {
+            document.getElementById("userTableBody").innerHTML =
+                `<tr><td colspan="6" class="loading-cell">${escapeHtml(error.message)}</td></tr>`;
+        });
     </script>
 
 </body>

@@ -31,10 +31,25 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
                 quests and start turning small actions into a greener impact.
             </p>
             <div class="dashboard-actions">
-                <a href="index.html#quests">Explore Quests</a>
+                <a href="quests.php">Explore Quests</a>
                 <a href="index.html">Visit Home</a>
             </div>
+            <p class="dashboard-points" id="dashboardPoints">⭐ Loading your points...</p>
         </section>
     </main>
+    <script>
+        fetch("account_points.php")
+            .then(async response => {
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Could not load your points.");
+                }
+                document.getElementById("dashboardPoints").textContent = `⭐ ${result.points} points`;
+            })
+            .catch(error => {
+                document.getElementById("dashboardPoints").textContent = error.message;
+                console.error("Could not load points balance:", error);
+            });
+    </script>
 </body>
 </html>
