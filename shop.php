@@ -12,7 +12,7 @@ if (!isset($_SESSION["user_id"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | GreenGage</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="shop.css">
 </head>
 <body>
     <header class="navbar">
@@ -146,7 +146,7 @@ if (!isset($_SESSION["user_id"])) {
             </div>
 
             <div class="reward-card">
-                <div class="reward-icon">🌱</div>
+                <div class="reward-icon">🪄</div>
                 <h3>Tree Planting</h3>
                 <p>We plant a tree in your honor.</p>
                 <div class="reward-price">⭐ 1500 Points</div>

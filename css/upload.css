@@ -1,0 +1,387 @@
+/* ==========================================
+   CVSU GREENGAGE - UPLOAD PROOF PAGE CSS
+   Matches upload_proof.php form, file picker & tips box
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --header-bg: #0c3319;
+    --page-bg: #132c1c;
+    --card-bg: #f3f7ec;
+    --input-bg: #ffffff;
+    --ink-dark: #0f2416;
+    --ink-muted: #4b6353;
+    --text-light: #f0fdf4;
+    --text-soft: #cbe3d4;
+    --cvsu-green: #1b6b34;
+    --cvsu-green-bright: #4ade80;
+    --cvsu-green-hover: #86efac;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-hover: #fde047;
+    --pixel-border: #07120b;
+    --card-divider: #cbd8c5;
+    --error-red: #b91c1c;
+    --success-green: #15803d;
+    --disabled-bg: #cbd5cf;
+    --disabled-text: #5c6e63;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    image-rendering: pixelated;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   1. TOP NAVIGATION BAR (.navbar)
+   ========================================== */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--header-bg);
+    border-bottom: 4px solid var(--pixel-border);
+    padding: 16px 5%;
+}
+
+.navbar .logo {
+    font-size: 13px;
+    color: var(--cvsu-green-bright);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar nav a {
+    font-size: 8px;
+    color: var(--text-soft);
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--cvsu-green-bright);
+    border-color: var(--cvsu-green-bright);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.signup-btn {
+    font-size: 8px;
+    padding: 9px 12px;
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.signup-btn:hover {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.signup-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   2. UPLOAD HEADER (.upload-page)
+   ========================================== */
+.upload-page {
+    flex: 1;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 44px 5% 60px;
+}
+
+.upload-header {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.upload-header .section-label {
+    display: inline-block;
+    background-color: var(--header-bg);
+    color: var(--cvsu-green-bright);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 7px 14px;
+    font-size: 8px;
+    margin-bottom: 16px;
+}
+
+.upload-header h1 {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    margin-bottom: 12px;
+}
+
+.upload-header p {
+    font-size: 10px;
+    color: var(--text-soft);
+}
+
+/* ==========================================
+   3. TWO-COLUMN LAYOUT (.upload-content)
+   ========================================== */
+.upload-content {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.upload-form-box,
+.tips-box {
+    background-color: var(--card-bg);
+    color: var(--ink-dark);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 8px 8px 0 var(--pixel-border);
+    padding: 28px 26px;
+}
+
+/* ==========================================
+   4. FORM INPUTS, FILE PICKER & SUBMIT BUTTON
+   ========================================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 9px;
+    color: var(--ink-dark);
+    margin-bottom: 8px;
+}
+
+.form-group select,
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    line-height: 1.7;
+    color: var(--ink-dark);
+    background-color: var(--input-bg);
+    border: 3px solid var(--pixel-border);
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group input[type="file"] {
+    cursor: pointer;
+    padding: 10px 12px;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    background-color: var(--cvsu-green);
+    color: var(--text-light);
+    border: 2px solid var(--pixel-border);
+    padding: 8px 10px;
+    margin-right: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: var(--header-bg);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 115px;
+}
+
+.form-group textarea::placeholder {
+    color: #829689;
+    font-size: 8px;
+}
+
+.form-group select:focus,
+.form-group input[type="file"]:focus,
+.form-group textarea:focus {
+    border-color: var(--cvsu-green);
+    box-shadow: 0 0 0 2px var(--cvsu-gold);
+}
+
+.field-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 8px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+}
+
+.auth-submit {
+    width: 100%;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 4px 4px 0 var(--pixel-border);
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.auth-submit:hover:not(:disabled) {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.auth-submit:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.auth-submit:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    cursor: default;
+}
+
+.form-message {
+    margin-top: 16px;
+    min-height: 18px;
+    font-size: 9px;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--ink-dark);
+}
+
+.form-message.success {
+    color: var(--success-green);
+}
+
+.form-message.error {
+    color: var(--error-red);
+}
+
+/* ==========================================
+   5. TIPS SIDEBAR (.tips-box)
+   ========================================== */
+.tips-box h3 {
+    font-size: 12px;
+    color: var(--cvsu-green);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 3px solid var(--card-divider);
+}
+
+.tips-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tips-box li {
+    position: relative;
+    background-color: var(--input-bg);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 12px 14px 12px 30px;
+    font-size: 9px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+}
+
+.tips-box li::before {
+    content: "▸";
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: var(--cvsu-green);
+}
+
+/* ==========================================
+   6. FOOTER & RESPONSIVE BREAKPOINTS
+   ========================================== */
+footer {
+    background-color: var(--header-bg);
+    border-top: 4px solid var(--pixel-border);
+    text-align: center;
+    padding: 28px 5%;
+}
+
+.footer-logo {
+    font-size: 12px;
+    color: var(--cvsu-green-bright);
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 9px;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+}
+
+footer small {
+    font-size: 8px;
+    color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+    .upload-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .upload-header h1 {
+        font-size: 16px;
+    }
+
+    .upload-form-box,
+    .tips-box {
+        padding: 22px 18px;
+    }
+
+    .form-group input[type="file"]::file-selector-button {
+        display: block;
+        margin-bottom: 8px;
+        margin-right: 0;
+    }
+}

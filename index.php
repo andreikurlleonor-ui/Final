@@ -1,6 +1,7 @@
 <?php
 session_start();
 $isLoggedIn = isset($_SESSION["user_id"]);
+$isAdmin = $isLoggedIn && ($_SESSION["role"] ?? "") === "admin";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +11,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
     <title>GreenGage | Grow a Greener Campus</title>
 
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/home.css?v=7">
 </head>
 
 <body>
@@ -30,6 +31,9 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
         <div class="nav-buttons">
             <?php if ($isLoggedIn): ?>
+                <?php if ($isAdmin): ?>
+                    <a href="admin.php" class="login-btn">Admin Panel</a>
+                <?php endif; ?>
                 <a href="logout.php" class="signup-btn">Logout</a>
             <?php else: ?>
                 <a href="login.html" class="login-btn">Log In</a>

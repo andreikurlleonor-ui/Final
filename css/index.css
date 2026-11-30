@@ -6,16 +6,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 :root {
-    --cvsu-green-dark: #0f3d1e;
+    --header-bg: #0c3319;
+    --page-bg: #132c1c;
+    --card-bg: #f3f7ec;
+    --ink-dark: #0f2416;
+    --ink-muted: #4b6353;
+    --text-light: #f0fdf4;
+    --text-soft: #cbe3d4;
+    --cvsu-green: #1b6b34;
+    --cvsu-green-bright: #4ade80;
+    --cvsu-green-hover: #86efac;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-hover: #fde047;
+    --cvsu-green-dark: #0c3319;
     --cvsu-green-main: #1b6b34;
     --cvsu-green-light: #4ade80;
-    --cvsu-gold: #fbbf24;
     --cvsu-gold-dark: #d97706;
-    --pixel-bg: #122619;
-    --pixel-card: #1a3323;
-    --pixel-border: #000000;
-    --pixel-text: #f8fafc;
-    --pixel-muted: #cbd5e1;
+    --pixel-bg: #132c1c;
+    --pixel-card: #f3f7ec;
+    --pixel-border: #07120b;
+    --pixel-text: #f0fdf4;
+    --pixel-muted: #cbe3d4;
 }
 
 * {
@@ -28,29 +39,11 @@
 body {
     font-family: 'Press Start 2P', monospace, sans-serif;
     background-color: var(--pixel-bg);
-    background-image: 
-        linear-gradient(to right, rgba(74, 222, 128, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(74, 222, 128, 0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
     color: var(--pixel-text);
     font-size: 11px;
     line-height: 1.8;
     image-rendering: pixelated;
     overflow-x: hidden;
-}
-
-/* CRT Arcade Scanline Overlay */
-body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
-    background-size: 100% 4px;
-    pointer-events: none;
-    z-index: 9999;
 }
 
 a {
@@ -67,20 +60,20 @@ a {
     align-items: center;
     background-color: var(--cvsu-green-dark);
     border-bottom: 4px solid var(--pixel-border);
-    padding: 18px 5%;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 6px 0 var(--pixel-border);
+    padding: 16px 6%;
     flex-wrap: wrap;
     gap: 15px;
 }
 
 .navbar .logo {
     font-size: 14px;
-    color: var(--cvsu-gold);
-    text-shadow: 3px 3px 0 var(--pixel-border);
-    letter-spacing: 1px;
+    color: var(--cvsu-green-bright);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+    transition: color 0.15s;
+}
+
+.navbar .logo:hover {
+    color: var(--cvsu-green-hover);
 }
 
 .navbar nav {

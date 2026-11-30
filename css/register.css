@@ -1,172 +1,47 @@
-/* ==========================================
-   CVSU GREENNGAGE - REGISTER / SIGN UP CSS
-   Matches register.html (.auth-* & .field-hint)
-   ========================================== */
+@import url("./login.css");
+@import url("./Auth.css");
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
-:root {
-    --header-bg: #0c3319;
-    --page-bg: #132c1c;
-    --card-bg: #f3f7ec;
-    --input-bg: #ffffff;
-    --ink-dark: #0f2416;
-    --ink-muted: #4b6353;
-    --text-light: #f0fdf4;
-    --text-soft: #cbe3d4;
-    --cvsu-green: #1b6b34;
-    --cvsu-green-bright: #4ade80;
-    --cvsu-green-hover: #86efac;
-    --cvsu-gold: #fbbf24;
-    --cvsu-gold-hover: #fde047;
-    --pixel-border: #07120b;
-    --error-red: #b91c1c;
-    --success-green: #15803d;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body.auth-page {
-    font-family: 'Press Start 2P', monospace, sans-serif;
-    background-color: var(--page-bg);
-    color: var(--text-light);
-    font-size: 11px;
-    line-height: 1.8;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    image-rendering: pixelated;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* ==========================================
-   1. TOP HEADER BAR (.auth-navbar)
-   ========================================== */
-.auth-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--header-bg);
-    border-bottom: 4px solid var(--pixel-border);
-    padding: 16px 6%;
-}
-
-.auth-navbar .logo {
-    font-size: 14px;
-    color: var(--cvsu-green-bright);
-    text-shadow: 2px 2px 0 var(--pixel-border);
-    transition: color 0.15s;
-}
-
-.auth-navbar .logo:hover {
-    color: var(--cvsu-green-hover);
-}
-
-.back-link {
-    font-size: 9px;
-    color: var(--pixel-border);
-    background-color: var(--cvsu-gold);
-    border: 3px solid var(--pixel-border);
-    box-shadow: 3px 3px 0 var(--pixel-border);
-    padding: 10px 14px;
-    transition: transform 0.1s, background-color 0.15s;
-}
-
-.back-link:hover {
-    background-color: var(--cvsu-gold-hover);
-}
-
-.back-link:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--pixel-border);
-}
-
-/* ==========================================
-   2. MAIN SPLIT LAYOUT (.auth-layout / .register-layout)
-   ========================================== */
-.auth-layout,
 .register-layout {
-    flex: 1;
-    display: grid;
     grid-template-columns: 0.95fr 1.05fr;
-    align-items: center;
-    gap: 48px;
-    max-width: 1180px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 42px 6%;
+    padding-top: 42px;
+    padding-bottom: 42px;
 }
 
-/* Left Side Intro */
-.auth-intro .hero-tag {
-    display: inline-block;
-    background-color: var(--header-bg);
-    color: var(--cvsu-green-bright);
-    border: 3px solid var(--pixel-border);
-    box-shadow: 3px 3px 0 var(--pixel-border);
-    padding: 8px 14px;
-    font-size: 9px;
-    margin-bottom: 22px;
-}
-
-.auth-intro h1 {
-    font-size: 24px;
-    line-height: 1.5;
-    color: #ffffff;
-    text-shadow: 3px 3px 0 var(--pixel-border);
-    margin-bottom: 18px;
-}
-
-.auth-intro h1 span {
-    color: var(--cvsu-green-bright);
-}
-
-.auth-intro p {
-    font-size: 10px;
-    color: var(--text-soft);
-    margin-bottom: 28px;
-}
-
-.auth-illustration {
+.register-layout .auth-illustration {
     width: 140px;
     height: 140px;
+    font-size: 80px;
 }
 
-.auth-illustration {
-    animation: gentleFloat 2.6s infinite ease-in-out;
-}
-
-@keyframes gentleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-
-.auth-switch {
+.register-layout .auth-switch {
     margin-top: 20px;
     padding-top: 16px;
     border-top: 3px solid #cbd8c5;
-    text-align: center;
     font-size: 9px;
     line-height: 1.8;
-    color: var(--ink-muted);
 }
 
-.auth-switch a {
+.register-layout .auth-switch a {
     display: block;
-    margin-top: 8px;
-    margin-left: 0;
+    margin: 8px 0 0;
     color: var(--cvsu-green);
     text-decoration: underline;
 }
 
-.auth-switch a:hover {
+.register-layout .auth-switch a:hover {
     color: var(--ink-dark);
+}
+
+@media (max-width: 850px) {
+    .register-layout {
+        grid-template-columns: 1fr;
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+    .register-layout .auth-illustration {
+        width: 140px;
+        height: 140px;
+        font-size: 80px;
+    }
 }

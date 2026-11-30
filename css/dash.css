@@ -1,0 +1,226 @@
+/* ==========================================
+   CVSU GREENGAGE - STUDENT DASHBOARD CSS
+   Matches dashboard.php welcome card, actions & points
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --header-bg: #0c3319;
+    --page-bg: #132c1c;
+    --card-bg: #f3f7ec;
+    --ink-dark: #0f2416;
+    --ink-muted: #4b6353;
+    --text-light: #f0fdf4;
+    --text-soft: #cbe3d4;
+    --cvsu-green: #1b6b34;
+    --cvsu-green-bright: #4ade80;
+    --cvsu-green-hover: #86efac;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-hover: #fde047;
+    --pixel-border: #07120b;
+    --card-divider: #cbd8c5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    image-rendering: pixelated;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   1. TOP NAVIGATION BAR (.navbar)
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--header-bg);
+    border-bottom: 4px solid var(--pixel-border);
+    padding: 16px 6%;
+}
+
+.navbar .logo {
+    font-size: 13px;
+    color: var(--cvsu-green-bright);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.login-btn {
+    font-size: 8px;
+    padding: 9px 14px;
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.login-btn:hover {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.login-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   2. DASHBOARD MAIN & WELCOME PANEL
+   ========================================== */
+.dashboard-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 6%;
+}
+
+.dashboard-welcome {
+    width: 100%;
+    background-color: var(--card-bg);
+    color: var(--ink-dark);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 8px 8px 0 var(--pixel-border);
+    padding: 36px 32px;
+}
+
+.dashboard-welcome .hero-tag {
+    display: inline-block;
+    background-color: var(--header-bg);
+    color: var(--cvsu-green-bright);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 7px 14px;
+    font-size: 8px;
+    margin-bottom: 20px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-dark);
+    margin-bottom: 16px;
+    word-break: break-word;
+}
+
+.dashboard-welcome h1 span {
+    color: var(--cvsu-green);
+}
+
+.dashboard-welcome > p {
+    font-size: 10px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* ==========================================
+   3. ACTION BUTTONS & POINTS BADGE
+   ========================================== */
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--card-divider);
+}
+
+.dashboard-actions a {
+    font-size: 9px;
+    padding: 13px 18px;
+    border: 3px solid var(--pixel-border);
+    box-shadow: 4px 4px 0 var(--pixel-border);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.dashboard-actions a:first-child {
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+}
+
+.dashboard-actions a:first-child:hover {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.dashboard-actions a:last-child {
+    background-color: var(--cvsu-green);
+    color: var(--text-light);
+}
+
+.dashboard-actions a:last-child:hover {
+    background-color: var(--header-bg);
+}
+
+.dashboard-actions a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.dashboard-points {
+    display: inline-block;
+    background-color: var(--header-bg);
+    color: var(--cvsu-gold);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 11px 16px;
+    font-size: 10px;
+}
+
+/* ==========================================
+   4. RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 640px) {
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .dashboard-main {
+        padding: 32px 5%;
+    }
+
+    .dashboard-welcome {
+        padding: 26px 20px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 16px;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-actions a {
+        text-align: center;
+        width: 100%;
+    }
+
+    .dashboard-points {
+        display: block;
+        text-align: center;
+        font-size: 9px;
+    }
+}

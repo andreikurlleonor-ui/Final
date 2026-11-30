@@ -12,7 +12,7 @@ if (!isset($_SESSION["user_id"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feedback | GreenGage</title>
-    <link rel="stylesheet" href="css/feedback.cs/s">
+    <link rel="stylesheet" href="css/feedback.css?v=1">
 </head>
 <body>
     <header class="navbar">
@@ -38,7 +38,7 @@ if (!isset($_SESSION["user_id"])) {
 
         <section class="feedback-content">
             <div class="feedback-form-box">
-                <form id="feedbackForm">
+                <form id="feedbackForm" class="feedback-form">
                     <div class="form-group">
                         <label for="feedbackType">Feedback Type</label>
                         <select id="feedbackType" name="type" required>
