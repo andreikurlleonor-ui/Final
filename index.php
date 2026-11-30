@@ -8,9 +8,9 @@ $isLoggedIn = isset($_SESSION["user_id"]);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GreenGage | Grow a Greener Campus</title>
+    <title>GreeNgage | Grow a Greener Campus</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -18,19 +18,18 @@ $isLoggedIn = isset($_SESSION["user_id"]);
     <!-- NAVIGATION BAR -->
     <header class="navbar" id="home">
 
-        <a href="#home" class="logo">🌱 GreenGage</a>
+        <a href="#home" class="logo">🌱 GreeNgage</a>
 
         <nav>
             <a href="index.php#home" class="active">Home</a>
-            <a href="index.php#about">About</a>
-            <a href="index.php#features">Features</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php">Leaderboard</a>
+            <a href="shop.php">Shop</a>
+            <a href="feedback.php">Feedback</a>
         </nav>
 
         <div class="nav-buttons">
             <?php if ($isLoggedIn): ?>
-                <a href="dashboard.php" class="login-btn">Dashboard</a>
                 <a href="logout.php" class="signup-btn">Logout</a>
             <?php else: ?>
                 <a href="login.html" class="login-btn">Log In</a>
@@ -223,58 +222,29 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
         <div class="quest-container">
 
-            <div class="quest-card">
+            <a class="quest-card" href="upload_proof.php?quest=waste-wise">
                 <div class="quest-icon">♻️</div>
-
                 <span class="quest-type">DAILY QUEST</span>
-
                 <h3>Waste Wise</h3>
+                <p>Properly segregate your waste and dispose of it in the correct bins.</p>
+                <div class="quest-reward">⭐ 20 Points</div>
+            </a>
 
-                <p>
-                    Properly segregate your waste and
-                    dispose of it in the correct bins.
-                </p>
-
-                <div class="quest-reward">
-                    ⭐ 20 Points
-                </div>
-            </div>
-
-
-            <div class="quest-card">
+            <a class="quest-card" href="upload_proof.php?quest=bring-your-own">
                 <div class="quest-icon">🥤</div>
-
                 <span class="quest-type">DAILY QUEST</span>
-
                 <h3>Bring Your Own</h3>
+                <p>Use a reusable tumbler instead of purchasing single-use plastic bottles.</p>
+                <div class="quest-reward">⭐ 15 Points</div>
+            </a>
 
-                <p>
-                    Use a reusable tumbler instead of
-                    purchasing single-use plastic bottles.
-                </p>
-
-                <div class="quest-reward">
-                    ⭐ 15 Points
-                </div>
-            </div>
-
-
-            <div class="quest-card">
+            <a class="quest-card" href="upload_proof.php?quest=paper-saving">
                 <div class="quest-icon">🧹</div>
-
-                <span class="quest-type">WEEKLY QUEST</span>
-
-                <h3>Clean Campus Challenge</h3>
-
-                <p>
-                    Help maintain a clean campus by
-                    participating in a cleanup activity.
-                </p>
-
-                <div class="quest-reward">
-                    ⭐ 50 Points
-                </div>
-            </div>
+                <span class="quest-type">DAILY QUEST</span>
+                <h3>Paper Saving</h3>
+                <p>Print documents only when necessary. Use double-sided printing when possible.</p>
+                <div class="quest-reward">⭐ 10 Points</div>
+            </a>
 
         </div>
 
@@ -325,5 +295,8 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
     </footer>
 
+<?php if ($isLoggedIn): ?>
+    <script src="cursor.js?v=1"></script>
+<?php endif; ?>
 </body>
 </html>

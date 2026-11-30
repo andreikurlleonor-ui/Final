@@ -18,13 +18,13 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">ðŸŒ± GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreeNgage</a>
         <a href="index.php" class="login-btn">Back to Home</a>
     </header>
 
     <main class="dashboard-main">
         <section class="dashboard-welcome">
-            <span class="hero-tag">ðŸŒ¿ YOUR GREEN JOURNEY</span>
+            <span class="hero-tag">🌿 YOUR GREEN JOURNEY</span>
             <h1>Welcome back, <span><?php echo $name; ?>.</span></h1>
             <p>
                 Your GreeNgage account is ready. Explore campus sustainability
@@ -34,7 +34,7 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
                 <a href="quests.php">Explore Quests</a>
                 <a href="index.php">Visit Home</a>
             </div>
-            <p class="dashboard-points" id="dashboardPoints">â­ Loading your points...</p>
+            <p class="dashboard-points" id="dashboardPoints">⭐ Loading your points...</p>
         </section>
     </main>
     <script>
@@ -44,12 +44,13 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
                 if (!response.ok) {
                     throw new Error(result.error || "Could not load your points.");
                 }
-                document.getElementById("dashboardPoints").textContent = `â­ ${result.points} points`;
+                document.getElementById("dashboardPoints").textContent = `⭐ ${result.points} points`;
             })
             .catch(error => {
                 document.getElementById("dashboardPoints").textContent = error.message;
                 console.error("Could not load points balance:", error);
             });
     </script>
+    <script src="cursor.js?v=1"></script>
 </body>
 </html>

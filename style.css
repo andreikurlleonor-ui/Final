@@ -466,6 +466,17 @@ body {
     transition: 0.3s;
 }
 
+a.quest-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.quest-card:focus {
+    outline: 3px solid #287a43;
+    outline-offset: 3px;
+}
+
 .quest-card:hover {
     transform: translateY(-7px);
     box-shadow: 0 10px 25px rgba(40, 122, 67, 0.10);

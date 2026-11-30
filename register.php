@@ -1,5 +1,6 @@
 <?php
 require "db.php";
+header("Content-Type: application/json");
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -48,11 +49,10 @@ try {
         exit;
     }
 
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
     $stmt = $conn->prepare(
-        "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)"
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
     );
-    $stmt->bind_param("sss", $name, $email, $passwordHash);
+    $stmt->bind_param("sss", $name, $email, $password);
     $stmt->execute();
 
     echo json_encode(["success" => true]);

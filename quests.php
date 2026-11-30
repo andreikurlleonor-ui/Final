@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -12,21 +12,19 @@ if (!isset($_SESSION["user_id"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quests | GreeNgage</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">ðŸŒ± GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreeNgage</a>
         <nav>
             <a href="index.php">Home</a>
             <a href="quests.php" class="active">Quests</a>
             <a href="leaderboard.php">Leaderboard</a>
-            <a href="upload_proof.php">Upload Proof</a>
             <a href="shop.php">Shop</a>
             <a href="feedback.php">Feedback</a>
         </nav>
         <div class="nav-buttons">
-            <a href="dashboard.php" class="login-btn">Dashboard</a>
             <a href="logout.php" class="signup-btn">Logout</a>
         </div>
     </header>
@@ -45,53 +43,53 @@ if (!isset($_SESSION["user_id"])) {
         </section>
 
         <section class="quest-container">
-            <div class="quest-card" data-type="daily">
-                <div class="quest-icon">â™»ï¸</div>
+            <a class="quest-card" data-type="daily" href="upload_proof.php?quest=waste-wise">
+                <div class="quest-icon">♻️</div>
                 <span class="quest-type">DAILY QUEST</span>
                 <h3>Waste Wise</h3>
                 <p>Properly segregate your waste and dispose of it in the correct bins.</p>
-                <div class="quest-reward">â­ 20 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 20 Points</div>
+            </a>
 
-            <div class="quest-card" data-type="daily">
-                <div class="quest-icon">ðŸ¥¤</div>
+            <a class="quest-card" data-type="daily" href="upload_proof.php?quest=bring-your-own">
+                <div class="quest-icon">🥤</div>
                 <span class="quest-type">DAILY QUEST</span>
                 <h3>Bring Your Own</h3>
                 <p>Use a reusable tumbler instead of purchasing single-use plastic bottles.</p>
-                <div class="quest-reward">â­ 15 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 15 Points</div>
+            </a>
 
-            <div class="quest-card" data-type="daily">
-                <div class="quest-icon">ðŸ§¹</div>
+            <a class="quest-card" data-type="daily" href="upload_proof.php?quest=paper-saving">
+                <div class="quest-icon">🧹</div>
                 <span class="quest-type">DAILY QUEST</span>
                 <h3>Paper Saving</h3>
                 <p>Print documents only when necessary. Use double-sided printing when possible.</p>
-                <div class="quest-reward">â­ 10 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 10 Points</div>
+            </a>
 
-            <div class="quest-card" data-type="weekly">
-                <div class="quest-icon">ðŸ“š</div>
+            <a class="quest-card" data-type="weekly" href="upload_proof.php?quest=educate-others">
+                <div class="quest-icon">📚</div>
                 <span class="quest-type">WEEKLY QUEST</span>
                 <h3>Educate Others</h3>
                 <p>Share sustainability tips with at least one friend or classmate.</p>
-                <div class="quest-reward">â­ 30 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 30 Points</div>
+            </a>
 
-            <div class="quest-card" data-type="weekly">
-                <div class="quest-icon">ðŸŒ±</div>
+            <a class="quest-card" data-type="weekly" href="upload_proof.php?quest=plant-a-tree">
+                <div class="quest-icon">🌱</div>
                 <span class="quest-type">WEEKLY QUEST</span>
                 <h3>Plant a Tree</h3>
                 <p>Join a campus tree planting activity or nurture a plant.</p>
-                <div class="quest-reward">â­ 50 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 50 Points</div>
+            </a>
 
-            <div class="quest-card" data-type="weekly">
-                <div class="quest-icon">ðŸš²</div>
+            <a class="quest-card" data-type="weekly" href="upload_proof.php?quest=bike-or-walk">
+                <div class="quest-icon">🚲</div>
                 <span class="quest-type">WEEKLY QUEST</span>
                 <h3>Bike or Walk</h3>
                 <p>Choose to bike or walk to campus instead of using motorized transportation.</p>
-                <div class="quest-reward">â­ 25 Points</div>
-            </div>
+                <div class="quest-reward">⭐ 25 Points</div>
+            </a>
         </section>
     </main>
 
@@ -121,9 +119,10 @@ if (!isset($_SESSION["user_id"])) {
     </script>
 
     <footer>
-        <div class="footer-logo">ðŸŒ± GreeNgage</div>
+        <div class="footer-logo">🌱 GreeNgage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>Â© 2026 GreeNgage. All rights reserved.</small>
+        <small>© 2026 GreeNgage. All rights reserved.</small>
     </footer>
+    <script src="cursor.js?v=1"></script>
 </body>
 </html>

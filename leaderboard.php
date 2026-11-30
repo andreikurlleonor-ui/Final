@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -16,17 +16,15 @@ if (!isset($_SESSION["user_id"])) {
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">ðŸŒ± GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreeNgage</a>
         <nav>
             <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php" class="active">Leaderboard</a>
-            <a href="upload_proof.php">Upload Proof</a>
             <a href="shop.php">Shop</a>
             <a href="feedback.php">Feedback</a>
         </nav>
         <div class="nav-buttons">
-            <a href="dashboard.php" class="login-btn">Dashboard</a>
             <a href="logout.php" class="signup-btn">Logout</a>
         </div>
     </header>
@@ -60,7 +58,7 @@ if (!isset($_SESSION["user_id"])) {
             <div class="your-rank-card">
                 <h3>Your Standing</h3>
                 <p class="rank-number" id="userRank">Loading rank...</p>
-                <div class="points-display" id="userPoints">â­ Loading points...</div>
+                <div class="points-display" id="userPoints">⭐ Loading points...</div>
             </div>
         </section>
     </main>
@@ -112,8 +110,8 @@ if (!isset($_SESSION["user_id"])) {
                 ? "Not ranked"
                 : `${userIndex + 1}${ordinalSuffix(userIndex + 1)} Place`;
             document.getElementById("userPoints").textContent = userIndex < 0
-                ? "â­ â€” Points"
-                : `â­ ${data[userIndex].points.toLocaleString()} Points`;
+                ? "⭐ — Points"
+                : `⭐ ${data[userIndex].points.toLocaleString()} Points`;
         }
 
         function ordinalSuffix(rank) {
@@ -147,9 +145,10 @@ if (!isset($_SESSION["user_id"])) {
     </script>
 
     <footer>
-        <div class="footer-logo">ðŸŒ± GreeNgage</div>
+        <div class="footer-logo">🌱 GreeNgage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>Â© 2026 GreeNgage. All rights reserved.</small>
+        <small>© 2026 GreeNgage. All rights reserved.</small>
     </footer>
+    <script src="cursor.js?v=1"></script>
 </body>
 </html>

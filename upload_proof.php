@@ -13,18 +13,29 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
+$quests = [
+    "waste-wise" => ["name" => "Waste Wise", "icon" => "♻️", "points" => 20],
+    "bring-your-own" => ["name" => "Bring Your Own", "icon" => "🥤", "points" => 15],
+    "paper-saving" => ["name" => "Paper Saving", "icon" => "🧹", "points" => 10],
+    "educate-others" => ["name" => "Educate Others", "icon" => "📚", "points" => 30],
+    "plant-a-tree" => ["name" => "Plant a Tree", "icon" => "🌱", "points" => 50],
+    "bike-or-walk" => ["name" => "Bike or Walk", "icon" => "🚲", "points" => 25],
+];
+
+$selectedQuest = null;
+if (array_key_exists("quest", $_GET)) {
+    $requestedQuest = $_GET["quest"];
+    if (!is_string($requestedQuest) || !isset($quests[$requestedQuest])) {
+        http_response_code(400);
+        exit("Invalid quest selected.");
+    }
+    $selectedQuest = $requestedQuest;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     header("Content-Type: application/json; charset=utf-8");
     require "db.php";
 
-    $questRewards = [
-        "waste-wise" => 20,
-        "bring-your-own" => 15,
-        "paper-saving" => 10,
-        "educate-others" => 30,
-        "plant-a-tree" => 50,
-        "bike-or-walk" => 25,
-    ];
     $quest = $_POST["quest"] ?? "";
     $description = $_POST["description"] ?? "";
     $file = $_FILES["proofImage"] ?? null;
@@ -36,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $description = trim($description);
-    if (!isset($questRewards[$quest]) || $description === "" || mb_strlen($description, "UTF-8") > 2000) {
+    if (!isset($quests[$quest]) || $description === "" || mb_strlen($description, "UTF-8") > 2000) {
         http_response_code(400);
         echo json_encode(["error" => "Choose a quest, add a description under 2,000 characters, and select an image."]);
         exit;
@@ -84,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
              VALUES (?, ?, ?, ?, ?, ?, 'pending')"
         );
         $userId = (int)$_SESSION["user_id"];
-        $points = $questRewards[$quest];
+        $points = $quests[$quest]["points"];
         $stmt->bind_param("issssi", $userId, $quest, $description, $filename, $mimeType, $points);
         $stmt->execute();
     } catch (mysqli_sql_exception $exception) {
@@ -119,12 +130,10 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
             <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php">Leaderboard</a>
-            <a href="upload_proof.php" class="active">Upload Proof</a>
             <a href="shop.php">Shop</a>
             <a href="feedback.php">Feedback</a>
         </nav>
         <div class="nav-buttons">
-            <a href="dashboard.php" class="login-btn">Dashboard</a>
             <a href="logout.php" class="signup-btn">Logout</a>
         </div>
     </header>
@@ -132,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     <main class="upload-page">
         <section class="upload-header">
             <span class="section-label">SUBMIT EVIDENCE</span>
-            <h1>Upload Proof</h1>
+            <h1>Upload Proof<?php echo $selectedQuest !== null ? " for " . htmlspecialchars($quests[$selectedQuest]["name"], ENT_QUOTES, "UTF-8") : ""; ?></h1>
             <p>Show us what you've accomplished! Capture your sustainable actions.</p>
         </section>
 
@@ -143,12 +152,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
                         <label for="questSelect">Select Quest</label>
                         <select id="questSelect" name="quest" required>
                             <option value="">Choose a quest...</option>
-                            <option value="waste-wise">♻️ Waste Wise - 20 Points</option>
-                            <option value="bring-your-own">🥤 Bring Your Own - 15 Points</option>
-                            <option value="paper-saving">🧹 Paper Saving - 10 Points</option>
-                            <option value="educate-others">📚 Educate Others - 30 Points</option>
-                            <option value="plant-a-tree">🌱 Plant a Tree - 50 Points</option>
-                            <option value="bike-or-walk">🚲 Bike or Walk - 25 Points</option>
+                            <?php foreach ($quests as $questId => $questDetails): ?>
+                                <option value="<?php echo htmlspecialchars($questId, ENT_QUOTES, "UTF-8"); ?>"<?php echo $selectedQuest === $questId ? " selected" : ""; ?>>
+                                    <?php echo htmlspecialchars($questDetails["icon"] . " " . $questDetails["name"] . " - " . $questDetails["points"] . " Points", ENT_QUOTES, "UTF-8"); ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
 
@@ -261,5 +269,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
         <small>© 2026 GreeNgage. All rights reserved.</small>
     </footer>
+    <script src="cursor.js?v=1"></script>
 </body>
 </html>

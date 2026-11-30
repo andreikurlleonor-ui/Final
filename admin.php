@@ -18,12 +18,11 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
 <body class="admin-page">
 
     <aside class="admin-sidebar">
-        <a href="dashboard.php" class="admin-brand">🌱 GreeNgage</a>
+        <a href="admin.php" class="admin-brand">🌱 GreeNgage</a>
         <nav class="admin-nav" aria-label="Admin navigation">
             <a class="active" href="admin.php"><span>👥</span> User Management</a>
             <a href="#users-card"><span>⭐</span> Leaderboard Points</a>
             <a href="#proof-submissions"><span>✓</span> Proof Review</a>
-            <a href="dashboard.php"><span>⌂</span> Dashboard</a>
         </nav>
         <a class="sidebar-logout" href="logout.php">Logout</a>
     </aside>
@@ -325,5 +324,6 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
         });
     </script>
 
+    <script src="cursor.js?v=1"></script>
 </body>
 </html>
