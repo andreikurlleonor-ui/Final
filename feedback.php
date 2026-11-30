@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -16,9 +16,9 @@ if (!isset($_SESSION["user_id"])) {
 </head>
 <body>
     <header class="navbar">
-        <a href="index.html" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">ðŸŒ± GreeNgage</a>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php">Leaderboard</a>
             <a href="upload_proof.php">Upload Proof</a>
@@ -45,10 +45,10 @@ if (!isset($_SESSION["user_id"])) {
                         <label for="feedbackType">Feedback Type</label>
                         <select id="feedbackType" name="type" required>
                             <option value="">Choose a category...</option>
-                            <option value="bug">🐛 Bug Report</option>
-                            <option value="suggestion">💡 Suggestion</option>
-                            <option value="content">📝 Content Issue</option>
-                            <option value="other">🐞 Other</option>
+                            <option value="bug">ðŸ› Bug Report</option>
+                            <option value="suggestion">ðŸ’¡ Suggestion</option>
+                            <option value="content">ðŸ“ Content Issue</option>
+                            <option value="other">ðŸž Other</option>
                         </select>
                     </div>
 
@@ -74,14 +74,14 @@ if (!isset($_SESSION["user_id"])) {
                         ></textarea>
                     </div>
 
-                    <button type="submit" class="auth-submit">Send Feedback →</button>
+                    <button type="submit" class="auth-submit">Send Feedback â†’</button>
                 </form>
 
                 <p id="feedbackMsg" class="form-message" aria-live="polite"></p>
             </div>
 
             <div class="feedback-categories">
-                <h3>📋 Common Feedback</h3>
+                <h3>ðŸ“‹ Common Feedback</h3>
                 <ul>
                     <li><strong>How do I earn more points?</strong> Complete quests and share your sustainable actions!</li>
                     <li><strong>Why was my proof rejected?</strong> Check submission guidelines and improve photo quality.</li>
@@ -137,16 +137,16 @@ if (!isset($_SESSION["user_id"])) {
                     msgEl.className = "form-message error";
                 } finally {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = "Send Feedback →";
+                    submitBtn.textContent = "Send Feedback â†’";
                 }
             });
         }
     </script>
 
     <footer>
-        <div class="footer-logo">🌱 GreeNgage</div>
+        <div class="footer-logo">ðŸŒ± GreeNgage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>© 2026 GreeNgage. All rights reserved.</small>
+        <small>Â© 2026 GreeNgage. All rights reserved.</small>
     </footer>
 </body>
 </html>

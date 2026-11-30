@@ -114,9 +114,9 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
 </head>
 <body>
     <header class="navbar">
-        <a href="index.html" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreeNgage</a>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php">Leaderboard</a>
             <a href="upload_proof.php" class="active">Upload Proof</a>

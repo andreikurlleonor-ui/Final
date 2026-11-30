@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -16,9 +16,9 @@ if (!isset($_SESSION["user_id"])) {
 </head>
 <body>
     <header class="navbar">
-        <a href="index.html" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">ðŸŒ± GreeNgage</a>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
             <a href="leaderboard.php" class="active">Leaderboard</a>
             <a href="upload_proof.php">Upload Proof</a>
@@ -60,7 +60,7 @@ if (!isset($_SESSION["user_id"])) {
             <div class="your-rank-card">
                 <h3>Your Standing</h3>
                 <p class="rank-number" id="userRank">Loading rank...</p>
-                <div class="points-display" id="userPoints">⭐ Loading points...</div>
+                <div class="points-display" id="userPoints">â­ Loading points...</div>
             </div>
         </section>
     </main>
@@ -112,8 +112,8 @@ if (!isset($_SESSION["user_id"])) {
                 ? "Not ranked"
                 : `${userIndex + 1}${ordinalSuffix(userIndex + 1)} Place`;
             document.getElementById("userPoints").textContent = userIndex < 0
-                ? "⭐ — Points"
-                : `⭐ ${data[userIndex].points.toLocaleString()} Points`;
+                ? "â­ â€” Points"
+                : `â­ ${data[userIndex].points.toLocaleString()} Points`;
         }
 
         function ordinalSuffix(rank) {
@@ -147,9 +147,9 @@ if (!isset($_SESSION["user_id"])) {
     </script>
 
     <footer>
-        <div class="footer-logo">🌱 GreeNgage</div>
+        <div class="footer-logo">ðŸŒ± GreeNgage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>© 2026 GreeNgage. All rights reserved.</small>
+        <small>Â© 2026 GreeNgage. All rights reserved.</small>
     </footer>
 </body>
 </html>
