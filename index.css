@@ -1,0 +1,535 @@
+/* ==========================================
+   CVSU GREENNGAGE - 8-BIT RETRO PIXEL CSS
+   Matches index.html structure & classes
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --cvsu-green-dark: #0f3d1e;
+    --cvsu-green-main: #1b6b34;
+    --cvsu-green-light: #4ade80;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-dark: #d97706;
+    --pixel-bg: #122619;
+    --pixel-card: #1a3323;
+    --pixel-border: #000000;
+    --pixel-text: #f8fafc;
+    --pixel-muted: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    background-color: var(--pixel-bg);
+    background-image: 
+        linear-gradient(to right, rgba(74, 222, 128, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 222, 128, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--pixel-text);
+    font-size: 11px;
+    line-height: 1.8;
+    image-rendering: pixelated;
+    overflow-x: hidden;
+}
+
+/* CRT Arcade Scanline Overlay */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   1. NAVIGATION BAR (.navbar)
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--cvsu-green-dark);
+    border-bottom: 4px solid var(--pixel-border);
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 0 var(--pixel-border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar .logo {
+    font-size: 14px;
+    color: var(--cvsu-gold);
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    letter-spacing: 1px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    font-size: 10px;
+    color: var(--pixel-text);
+    padding: 6px 8px;
+    transition: color 0.15s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--cvsu-green-light);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+    border-bottom: 3px solid var(--cvsu-gold);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* Retro Pixel Buttons */
+.login-btn,
+.signup-btn,
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 12px 18px;
+    border: 4px solid var(--pixel-border);
+    box-shadow: 4px 4px 0 var(--pixel-border);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+}
+
+.login-btn,
+.secondary-btn {
+    background-color: var(--cvsu-green-main);
+    color: #ffffff;
+}
+
+.login-btn:hover,
+.secondary-btn:hover {
+    background-color: var(--cvsu-green-light);
+    color: #000000;
+}
+
+.signup-btn,
+.primary-btn {
+    background-color: var(--cvsu-gold);
+    color: #000000;
+}
+
+.signup-btn:hover,
+.primary-btn:hover {
+    background-color: #fde047;
+}
+
+.login-btn:active,
+.signup-btn:active,
+.primary-btn:active,
+.secondary-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   2. HERO SECTION (.hero)
+   ========================================== */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    padding: 70px 8%;
+    background: linear-gradient(180deg, #0d3319 0%, var(--pixel-bg) 100%);
+    border-bottom: 4px solid var(--pixel-border);
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: var(--cvsu-green-dark);
+    color: var(--cvsu-green-light);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 4px 4px 0 var(--pixel-border);
+    padding: 8px 14px;
+    font-size: 9px;
+    margin-bottom: 24px;
+}
+
+.hero-content h1 {
+    font-size: 28px;
+    line-height: 1.4;
+    color: #ffffff;
+    text-shadow: 4px 4px 0 var(--pixel-border);
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--cvsu-gold);
+}
+
+.hero-content p {
+    color: var(--pixel-muted);
+    font-size: 10px;
+    margin-bottom: 30px;
+    max-width: 580px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.hero-note {
+    font-size: 9px;
+    color: var(--cvsu-green-light);
+}
+
+/* Hero Visual & Floating Pixel Cards */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+}
+
+.visual-circle {
+    width: 220px;
+    height: 220px;
+    background-color: var(--cvsu-green-dark);
+    border: 6px solid var(--pixel-border);
+    box-shadow: 
+        inset 0 0 0 6px var(--cvsu-green-main),
+        8px 8px 0 var(--pixel-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plant-icon {
+    font-size: 84px;
+    filter: drop-shadow(4px 4px 0 #000);
+    animation: floatBounce 2.5s infinite ease-in-out;
+}
+
+.floating-card {
+    position: absolute;
+    background-color: var(--pixel-card);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 5px 5px 0 var(--pixel-border);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 230px;
+}
+
+.floating-card span {
+    font-size: 22px;
+}
+
+.floating-card strong {
+    display: block;
+    font-size: 9px;
+    color: var(--cvsu-gold);
+    margin-bottom: 4px;
+}
+
+.floating-card small {
+    display: block;
+    font-size: 8px;
+    color: var(--pixel-muted);
+}
+
+.card-one {
+    top: 15px;
+    left: 0;
+}
+
+.card-two {
+    bottom: 15px;
+    right: 0;
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ==========================================
+   3. ABOUT SECTION (.about)
+   ========================================== */
+.about {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 40px;
+    align-items: center;
+    padding: 70px 8%;
+    border-bottom: 4px solid var(--pixel-border);
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--cvsu-gold);
+    font-size: 9px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.about-content h2 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 var(--pixel-border);
+}
+
+.about-content h2 span {
+    color: var(--cvsu-green-light);
+}
+
+.about-content p {
+    font-size: 10px;
+    color: var(--pixel-muted);
+    margin-bottom: 16px;
+}
+
+.about-highlight {
+    background-color: var(--cvsu-green-dark);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 8px 8px 0 var(--pixel-border);
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.about-highlight span {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.about-highlight h3 {
+    font-size: 13px;
+    color: var(--cvsu-gold);
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.about-highlight p {
+    font-size: 9px;
+    color: var(--pixel-text);
+}
+
+/* ==========================================
+   4. FEATURES & QUESTS SECTIONS
+   ========================================== */
+.features,
+.quests {
+    padding: 70px 8%;
+    border-bottom: 4px solid var(--pixel-border);
+}
+
+.features {
+    background-color: #0f2116;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px auto;
+}
+
+.section-heading span {
+    display: inline-block;
+    color: var(--cvsu-green-light);
+    font-size: 9px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    color: var(--cvsu-gold);
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    font-size: 10px;
+    color: var(--pixel-muted);
+}
+
+.feature-container,
+.quest-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+}
+
+.feature-card,
+.quest-card {
+    background-color: var(--pixel-card);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 6px 6px 0 var(--pixel-border);
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s;
+}
+
+.feature-card:hover,
+.quest-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cvsu-green-light);
+}
+
+.feature-icon,
+.quest-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.quest-type {
+    align-self: flex-start;
+    background-color: var(--cvsu-green-dark);
+    color: var(--cvsu-green-light);
+    border: 2px solid var(--pixel-border);
+    padding: 5px 10px;
+    font-size: 8px;
+    margin-bottom: 14px;
+}
+
+.feature-card h3,
+.quest-card h3 {
+    font-size: 13px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.feature-card p,
+.quest-card p {
+    font-size: 9px;
+    color: var(--pixel-muted);
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.quest-reward {
+    background-color: var(--cvsu-green-dark);
+    border: 3px solid var(--pixel-border);
+    color: var(--cvsu-gold);
+    padding: 10px 12px;
+    font-size: 10px;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   5. ACCOUNT CALL-TO-ACTION SECTION (.account)
+   ========================================== */
+.account {
+    text-align: center;
+    padding: 75px 8%;
+    background: linear-gradient(135deg, var(--cvsu-green-dark), #092613);
+    border-bottom: 4px solid var(--pixel-border);
+}
+
+.account h2 {
+    font-size: 22px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    margin-bottom: 16px;
+}
+
+.account p {
+    font-size: 10px;
+    color: var(--pixel-muted);
+    max-width: 550px;
+    margin: 0 auto 30px auto;
+}
+
+.account-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   6. FOOTER
+   ========================================== */
+footer {
+    background-color: #08170d;
+    text-align: center;
+    padding: 35px 5%;
+}
+
+.footer-logo {
+    font-size: 14px;
+    color: var(--cvsu-gold);
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 9px;
+    color: var(--cvsu-green-light);
+    margin-bottom: 10px;
+}
+
+footer small {
+    font-size: 8px;
+    color: #64748b;
+}
+
+/* ==========================================
+   7. RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================== */
+@media (max-width: 850px) {
+    .hero,
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .floating-card {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .hero-visual {
+        flex-direction: column;
+    }
+}
