@@ -60,13 +60,13 @@
             headers: { "Accept": "application/json" }
         });
         const state = await readResponse(response);
-        window.GreeNgageCursor.state = state;
+        window.GreenGageCursor.state = state;
         applyCursor(state.activeCursor);
         return state;
     }
 
     async function updateCursor(action, cursorKey) {
-        const state = await window.GreeNgageCursor.ready;
+        const state = await window.GreenGageCursor.ready;
         if (!state) {
             throw new Error("Could not load cursor settings. Refresh the page and try again.");
         }
@@ -85,19 +85,19 @@
             })
         });
         const updatedState = await readResponse(response);
-        window.GreeNgageCursor.state = updatedState;
+        window.GreenGageCursor.state = updatedState;
         applyCursor(updatedState.activeCursor);
         return updatedState;
     }
 
-    window.GreeNgageCursor = {
+    window.GreenGageCursor = {
         getCursorUrl,
         applyCursor,
         updateCursor,
         state: null,
         ready: null
     };
-    window.GreeNgageCursor.ready = loadState().catch(error => {
+    window.GreenGageCursor.ready = loadState().catch(error => {
         console.error("Could not load saved cursor:", error);
         return null;
     });

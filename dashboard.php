@@ -13,12 +13,12 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | GreeNgage</title>
+    <title>Dashboard | GreenGage</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreenGage</a>
         <a href="index.php" class="login-btn">Back to Home</a>
     </header>
 
@@ -27,7 +27,7 @@ $name = htmlspecialchars($_SESSION["user_name"] ?? "there", ENT_QUOTES, "UTF-8")
             <span class="hero-tag">🌿 YOUR GREEN JOURNEY</span>
             <h1>Welcome back, <span><?php echo $name; ?>.</span></h1>
             <p>
-                Your GreeNgage account is ready. Explore campus sustainability
+                Your GreenGage account is ready. Explore campus sustainability
                 quests and start turning small actions into a greener impact.
             </p>
             <div class="dashboard-actions">

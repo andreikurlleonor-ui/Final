@@ -12,14 +12,15 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | GreeNgage</title>
+    <title>Admin Dashboard | GreenGage</title>
     <link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin-page">
 
     <aside class="admin-sidebar">
-        <a href="admin.php" class="admin-brand">🌱 GreeNgage</a>
+        <a href="admin.php" class="admin-brand">🌱 GreenGage</a>
         <nav class="admin-nav" aria-label="Admin navigation">
+            <a href="dashboard.php"><span>🏠</span> Dashboard</a>
             <a class="active" href="admin.php"><span>👥</span> User Management</a>
             <a href="#users-card"><span>⭐</span> Leaderboard Points</a>
             <a href="#proof-submissions"><span>✓</span> Proof Review</a>

@@ -120,12 +120,12 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Proof | GreeNgage</title>
+    <title>Upload Proof | GreenGage</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreenGage</a>
         <nav>
             <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
@@ -265,9 +265,9 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     </script>
 
     <footer>
-        <div class="footer-logo">🌱 GreeNgage</div>
+        <div class="footer-logo">🌱 GreenGage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>© 2026 GreeNgage. All rights reserved.</small>
+        <small>© 2026 GreenGage. All rights reserved.</small>
     </footer>
     <script src="cursor.js?v=1"></script>
 </body>

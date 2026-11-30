@@ -11,12 +11,12 @@ if (!isset($_SESSION["user_id"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedback | GreeNgage</title>
+    <title>Feedback | GreenGage</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreenGage</a>
         <nav>
             <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
@@ -33,7 +33,7 @@ if (!isset($_SESSION["user_id"])) {
         <section class="feedback-header">
             <span class="section-label">HELP US IMPROVE</span>
             <h1>Send Feedback</h1>
-            <p>Your thoughts matter! Help us make GreeNgage better.</p>
+            <p>Your thoughts matter! Help us make GreenGage better.</p>
         </section>
 
         <section class="feedback-content">
@@ -142,9 +142,9 @@ if (!isset($_SESSION["user_id"])) {
     </script>
 
     <footer>
-        <div class="footer-logo">🌱 GreeNgage</div>
+        <div class="footer-logo">🌱 GreenGage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>© 2026 GreeNgage. All rights reserved.</small>
+        <small>© 2026 GreenGage. All rights reserved.</small>
     </footer>
     <script src="cursor.js?v=1"></script>
 </body>

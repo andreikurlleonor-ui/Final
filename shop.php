@@ -11,12 +11,12 @@ if (!isset($_SESSION["user_id"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop | GreeNgage</title>
+    <title>Shop | GreenGage</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="navbar">
-        <a href="index.php" class="logo">🌱 GreeNgage</a>
+        <a href="index.php" class="logo">🌱 GreenGage</a>
         <nav>
             <a href="index.php">Home</a>
             <a href="quests.php">Quests</a>
@@ -116,7 +116,7 @@ if (!isset($_SESSION["user_id"])) {
             <div class="reward-card">
                 <div class="reward-icon">🎫</div>
                 <h3>Campus Merchandise</h3>
-                <p>Official GreeNgage t-shirts, mugs, and tote bags.</p>
+                <p>Official GreenGage t-shirts, mugs, and tote bags.</p>
                 <div class="reward-price">⭐ 500 Points</div>
                 <button class="reward-btn" onclick="redeemReward('merch', 'Campus Merchandise', 500)">Redeem</button>
             </div>
@@ -209,7 +209,7 @@ if (!isset($_SESSION["user_id"])) {
         }
 
         async function loadShopState() {
-            const state = await window.GreeNgageCursor.ready;
+            const state = await window.GreenGageCursor.ready;
             if (!state) {
                 throw new Error("Could not load your cursor and points. Refresh the page and try again.");
             }
@@ -232,7 +232,7 @@ if (!isset($_SESSION["user_id"])) {
             const previewBox = document.getElementById('cursorPreviewBox');
             previewBox.style.setProperty(
                 "--greengage-preview-cursor",
-                window.GreeNgageCursor.getCursorUrl(cursorKey)
+                window.GreenGageCursor.getCursorUrl(cursorKey)
             );
 
             // Update modal text
@@ -267,7 +267,7 @@ if (!isset($_SESSION["user_id"])) {
             confirmButton.disabled = true;
 
             try {
-                const state = await window.GreeNgageCursor.updateCursor(
+                const state = await window.GreenGageCursor.updateCursor(
                     wasOwned ? "apply" : "purchase",
                     cursorKey
                 );
@@ -278,8 +278,8 @@ if (!isset($_SESSION["user_id"])) {
                 updateCursorButtons();
                 closeModal();
                 alert(wasOwned
-                    ? "✅ Cursor applied! 🌿 It will stay active across GreeNgage."
-                    : "🎉 You purchased " + cursorName + "! It is now active across GreeNgage.");
+                    ? "✅ Cursor applied! 🌿 It will stay active across GreenGage."
+                    : "🎉 You purchased " + cursorName + "! It is now active across GreenGage.");
             } catch (error) {
                 alert(error.message);
                 console.error("Could not purchase or apply cursor:", error);
@@ -316,9 +316,9 @@ if (!isset($_SESSION["user_id"])) {
     </script>
 
     <footer>
-        <div class="footer-logo">🌱 GreeNgage</div>
+        <div class="footer-logo">🌱 GreenGage</div>
         <p>Growing a Greener CvSU, One Quest at a Time.</p>
-        <small>© 2026 GreeNgage. All rights reserved.</small>
+        <small>© 2026 GreenGage. All rights reserved.</small>
     </footer>
 </body>
 </html>

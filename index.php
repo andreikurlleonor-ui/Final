@@ -8,9 +8,9 @@ $isLoggedIn = isset($_SESSION["user_id"]);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GreeNgage | Grow a Greener Campus</title>
+    <title>GreenGage | Grow a Greener Campus</title>
 
-    <link rel="stylesheet" href="index.css?v=3">
+    <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
@@ -18,7 +18,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
     <!-- NAVIGATION BAR -->
     <header class="navbar" id="home">
 
-        <a href="#home" class="logo">🌱 GreeNgage</a>
+        <a href="#home" class="logo">🌱 GreenGage</a>
 
         <nav>
             <a href="index.php#home" class="active">Home</a>
@@ -119,7 +119,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
             </h2>
 
             <p>
-                GreeNgage is a gamified campus engagement platform
+                GreenGage is a gamified campus engagement platform
                 designed to encourage students to participate in
                 sustainability initiatives and campus activities.
             </p>
@@ -290,7 +290,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
         </p>
 
         <small>
-            © 2026 GreeNgage. All rights reserved.
+            © 2026 GreenGage. All rights reserved.
         </small>
 
     </footer>
