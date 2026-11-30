@@ -1,0 +1,225 @@
+/* ==========================================
+   CVSU GREENNGAGE - LEADERBOARD PAGE CSS
+   Matches leaderboard.php table, podium rows & standing card
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --header-bg: #0c3319;
+    --page-bg: #132c1c;
+    --card-bg: #f3f7ec;
+    --ink-dark: #0f2416;
+    --ink-muted: #4b6353;
+    --text-light: #f0fdf4;
+    --text-soft: #cbe3d4;
+    --cvsu-green: #1b6b34;
+    --cvsu-green-bright: #4ade80;
+    --cvsu-green-hover: #86efac;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-hover: #fde047;
+    --silver-bg: #e8eef2;
+    --bronze-bg: #f3dfd0;
+    --pixel-border: #07120b;
+    --row-divider: #cbd8c5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    image-rendering: pixelated;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   1. TOP NAVIGATION BAR (.navbar)
+   ========================================== */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--header-bg);
+    border-bottom: 4px solid var(--pixel-border);
+    padding: 16px 5%;
+}
+
+.navbar .logo {
+    font-size: 13px;
+    color: var(--cvsu-green-bright);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar nav a {
+    font-size: 8px;
+    color: var(--text-soft);
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--cvsu-green-bright);
+    border-color: var(--cvsu-green-bright);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-btn,
+.signup-btn {
+    font-size: 8px;
+    padding: 9px 12px;
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.login-btn {
+    background-color: var(--cvsu-green);
+    color: var(--text-light);
+}
+
+.login-btn:hover {
+    background-color: var(--cvsu-green-bright);
+    color: var(--pixel-border);
+}
+
+.signup-btn {
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+}
+
+.signup-btn:hover {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.login-btn:active,
+.signup-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   2. LEADERBOARD HEADER (.leaderboard-page)
+   ========================================== */
+.leaderboard-page {
+    flex: 1;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 44px 5% 60px;
+}
+
+.leaderboard-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.leaderboard-header .section-label {
+    display: inline-block;
+    background-color: var(--header-bg);
+    color: var(--cvsu-green-bright);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 7px 14px;
+    font-size: 8px;
+    margin-bottom: 16px;
+}
+
+.leaderboard-header h1 {
+    font-size: 22px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    margin-bottom: 12px;
+}
+
+.leaderboard-header p {
+    font-size: 10px;
+    color: var(--text-soft);
+}
+
+/* ==========================================
+   3. PERIOD TABS (.leaderboard-tabs / .tab-btn)
+   ========================================== */
+.leaderboard-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.tab-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    background-color: var(--header-bg);
+    color: var(--text-light);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s, color 0.15s;
+}
+
+.tab-btn:hover {
+    background-color: var(--cvsu-green);
+    color: var(--cvsu-green-hover);
+}
+
+.tab-btn.active {
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+}
+
+.tab-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   4. TABLE & STANDING CARD (.leaderboard-container)
+   ========================================== */
+.leaderboard-container {
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    color: var(--ink-dark);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 8px 8px 0 var(--pixel-border);
+}

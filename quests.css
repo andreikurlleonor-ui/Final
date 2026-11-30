@@ -1,0 +1,320 @@
+/* ==========================================
+   CVSU GREENNGAGE - QUESTS PAGE CSS
+   Matches quests.php layout, filters & cards
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --header-bg: #0c3319;
+    --page-bg: #132c1c;
+    --card-bg: #f3f7ec;
+    --ink-dark: #0f2416;
+    --ink-muted: #4b6353;
+    --text-light: #f0fdf4;
+    --text-soft: #cbe3d4;
+    --cvsu-green: #1b6b34;
+    --cvsu-green-bright: #4ade80;
+    --cvsu-green-hover: #86efac;
+    --cvsu-gold: #fbbf24;
+    --cvsu-gold-hover: #fde047;
+    --pixel-border: #07120b;
+    --card-border-soft: #cbd8c5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    image-rendering: pixelated;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   1. TOP NAVIGATION BAR (.navbar)
+   ========================================== */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--header-bg);
+    border-bottom: 4px solid var(--pixel-border);
+    padding: 16px 5%;
+}
+
+.navbar .logo {
+    font-size: 13px;
+    color: var(--cvsu-green-bright);
+    text-shadow: 2px 2px 0 var(--pixel-border);
+}
+
+.navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar nav a {
+    font-size: 8px;
+    color: var(--text-soft);
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--cvsu-green-bright);
+    border-color: var(--cvsu-green-bright);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-btn,
+.signup-btn {
+    font-size: 8px;
+    padding: 9px 12px;
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.login-btn {
+    background-color: var(--cvsu-green);
+    color: var(--text-light);
+}
+
+.login-btn:hover {
+    background-color: var(--cvsu-green-bright);
+    color: var(--pixel-border);
+}
+
+.signup-btn {
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+}
+
+.signup-btn:hover {
+    background-color: var(--cvsu-gold-hover);
+}
+
+.login-btn:active,
+.signup-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   2. QUESTS HEADER (.quests-page / .quests-header)
+   ========================================== */
+.quests-page {
+    flex: 1;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 44px 5% 60px;
+}
+
+.quests-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.quests-header .section-label {
+    display: inline-block;
+    background-color: var(--header-bg);
+    color: var(--cvsu-green-bright);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 7px 14px;
+    font-size: 8px;
+    margin-bottom: 16px;
+}
+
+.quests-header h1 {
+    font-size: 22px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 var(--pixel-border);
+    margin-bottom: 12px;
+}
+
+.quests-header p {
+    font-size: 10px;
+    color: var(--text-soft);
+}
+
+/* ==========================================
+   3. FILTER BUTTONS (.quest-filters / .filter-btn)
+   ========================================== */
+.quest-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.filter-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    background-color: var(--header-bg);
+    color: var(--text-light);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s, color 0.15s;
+}
+
+.filter-btn:hover {
+    background-color: var(--cvsu-green);
+    color: var(--cvsu-green-hover);
+}
+
+.filter-btn.active {
+    background-color: var(--cvsu-gold);
+    color: var(--pixel-border);
+}
+
+.filter-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-border);
+}
+
+/* ==========================================
+   4. QUEST CARDS GRID (.quest-container / .quest-card)
+   ========================================== */
+.quest-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.quest-card {
+    background-color: var(--card-bg);
+    color: var(--ink-dark);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 7px 7px 0 var(--pixel-border);
+    padding: 24px 22px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.quest-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 9px 9px 0 var(--pixel-border);
+}
+
+.quest-icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--header-bg);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.quest-type {
+    display: inline-block;
+    font-size: 8px;
+    color: var(--cvsu-green);
+    background-color: #dcead7;
+    border: 2px solid var(--ink-dark);
+    padding: 4px 8px;
+    margin-bottom: 12px;
+}
+
+.quest-card h3 {
+    font-size: 13px;
+    color: var(--ink-dark);
+    margin-bottom: 10px;
+}
+
+.quest-card p {
+    font-size: 9px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.quest-reward {
+    display: inline-block;
+    font-size: 9px;
+    color: var(--pixel-border);
+    background-color: var(--cvsu-gold);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0 var(--pixel-border);
+    padding: 7px 12px;
+}
+
+/* ==========================================
+   5. FOOTER & RESPONSIVE BREAKPOINTS
+   ========================================== */
+footer {
+    background-color: var(--header-bg);
+    border-top: 4px solid var(--pixel-border);
+    text-align: center;
+    padding: 28px 5%;
+}
+
+.footer-logo {
+    font-size: 12px;
+    color: var(--cvsu-green-bright);
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 9px;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+}
+
+footer small {
+    font-size: 8px;
+    color: var(--text-soft);
+}
+
+@media (max-width: 980px) {
+    .quest-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .quest-container {
+        grid-template-columns: 1fr;
+    }
+
+    .quests-header h1 {
+        font-size: 18px;
+    }
+
+    .quest-card {
+        padding: 20px 18px;
+    }
+}
