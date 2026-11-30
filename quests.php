@@ -13,6 +13,7 @@ if (!isset($_SESSION["user_id"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quests | GreeNgage</title>
     <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="quests.css">
 </head>
 <body>
     <header class="navbar">

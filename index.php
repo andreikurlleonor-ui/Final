@@ -10,7 +10,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
     <title>GreeNgage | Grow a Greener Campus</title>
 
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="index.css?v=3">
 </head>
 
 <body>
