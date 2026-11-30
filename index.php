@@ -10,7 +10,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
 
     <title>GreenGage | Grow a Greener Campus</title>
 
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
@@ -296,7 +296,7 @@ $isLoggedIn = isset($_SESSION["user_id"]);
     </footer>
 
 <?php if ($isLoggedIn): ?>
-    <script src="cursor.js?v=1"></script>
+    <script src="js/cursor.js?v=1"></script>
 <?php endif; ?>
 </body>
 </html>

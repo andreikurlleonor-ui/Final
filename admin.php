@@ -13,7 +13,7 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | GreenGage</title>
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin-page">
 
@@ -325,6 +325,6 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
         });
     </script>
 
-    <script src="cursor.js?v=1"></script>
+    <script src="js/cursor.js?v=1"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ if (!isset($_SESSION["user_id"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | GreenGage</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="navbar">
@@ -177,7 +177,7 @@ if (!isset($_SESSION["user_id"])) {
         </div>
     </div>
 
-    <script src="cursor.js?v=1"></script>
+    <script src="js/cursor.js?v=1"></script>
     <script>
         // Track current points balance
         let currentBalance = 0;
